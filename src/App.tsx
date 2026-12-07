@@ -14,7 +14,7 @@ const LOG = [
 
 const PASSOS = [
   {
-    titulo: 'Conversa de 15 minutos',
+    titulo: 'Avaliação de 15 minutos',
     texto: 'Pelo WhatsApp, você conta objetivo, rotina, lesões e o equipamento que tem.',
   },
   {
@@ -22,23 +22,27 @@ const PASSOS = [
     texto: 'Treino dividido por dia, com séries, cargas sugeridas e um vídeo curto de cada exercício.',
   },
   {
-    titulo: 'Check-in toda segunda',
-    texto: 'Você manda as cargas da semana e o Rafael ajusta o que precisa subir, trocar ou descansar.',
+    titulo: 'Toda segunda, o ajuste',
+    texto:
+      'Você manda as cargas da semana. O Rafael responde com o que sobe, o que troca e o que descansa. É isso que faz a carga voltar a subir.',
   },
 ]
 
 const DEPOIMENTOS = [
   {
+    destaque: '20 kg → 32 kg no supino',
     texto: 'Fiquei um ano preso nos mesmos 20 kg no supino. Em três meses de check-in cheguei a 32 kg.',
     nome: 'Carla M., 34 anos',
     detalhe: 'treina às 6h antes do trabalho',
   },
   {
+    destaque: 'Não perde semana viajando',
     texto: 'Viajo muito a trabalho. O Rafael adapta a ficha pra academia do hotel e eu não perco a semana.',
     nome: 'Diego S., 41 anos',
     detalhe: 'representante comercial',
   },
   {
+    destaque: 'Do zero à academia sem vergonha',
     texto: 'Nunca tinha feito musculação. Os vídeos me tiraram a vergonha de pedir ajuda na academia.',
     nome: 'Juliana R., 27 anos',
     detalhe: 'começou do zero',
@@ -46,9 +50,9 @@ const DEPOIMENTOS = [
 ]
 
 const PLANOS = [
-  { nome: 'Mensal', preco: 'R$ 149', total: 'cobrado todo mês', destaque: 'Para testar o método', rec: false },
-  { nome: 'Trimestral', preco: 'R$ 129', total: 'R$ 387 à vista', destaque: 'Tempo para ver a carga subir', rec: true },
-  { nome: 'Semestral', preco: 'R$ 109', total: 'R$ 654 à vista', destaque: 'Menor valor por mês', rec: false },
+  { nome: 'Mensal', preco: 'R$ 149', total: 'cobrado todo mês', destaque: 'Pra testar o método', rec: false },
+  { nome: 'Trimestral', preco: 'R$ 129', total: 'R$ 387 à vista', destaque: '12 check-ins: tempo de ver a carga subir', rec: true },
+  { nome: 'Semestral', preco: 'R$ 109', total: 'R$ 654 à vista', destaque: 'O menor preço por mês', rec: false },
 ]
 
 const INCLUI = [
@@ -62,8 +66,10 @@ const FAQ = [
   ['Preciso ter experiência com musculação?', 'Não. Para iniciantes, a ficha começa com cargas leves e um vídeo explicando cada movimento.'],
   ['Funciona para treino em casa?', 'Funciona. O treino é montado com o equipamento que você tem: halteres, elásticos ou só o peso do corpo.'],
   ['Como recebo o treino?', 'Em PDF e por link no celular, com vídeo de cada exercício. Dá pra abrir no meio da série.'],
+  ['Qual a diferença pra um app ou uma planilha pronta?', 'App e planilha não mudam quando você trava. Aqui uma pessoa lê suas cargas toda semana e ajusta o treino pra você.'],
   ['Tenho uma lesão. Posso fazer?', 'Conte na primeira conversa. O Rafael adapta os exercícios e, se for o caso, pede liberação do seu médico ou fisioterapeuta antes de começar.'],
   ['Posso cancelar?', 'O plano mensal pode ser cancelado a qualquer momento antes da próxima cobrança. Trimestral e semestral valem pelo período contratado.'],
+  ['E se eu não gostar?', 'Você tem 7 dias pra pedir o dinheiro de volta, sem justificativa.'],
   ['Inclui dieta?', 'Não. O Rafael cuida do treino e indica um nutricionista se você quiser.'],
 ]
 
@@ -143,16 +149,16 @@ export default function App() {
         <section className="mx-auto grid max-w-6xl gap-10 px-5 pt-6 pb-16 md:grid-cols-[1.15fr_1fr] md:items-center md:pt-12 md:pb-24">
           <div>
             <h1 className="font-display text-5xl leading-[0.95] font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              Seu treino de musculação revisado toda semana, de onde você estiver
+              Pare de repetir o mesmo treino há meses sem evoluir
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-cinza">
-              Consultoria online com o Rafael Lima: ficha montada para a sua academia e seus horários, vídeo de cada
-              exercício e check-in semanal pelo WhatsApp para ajustar a carga.
+              Consultoria online com o Rafael Lima. Ele monta a ficha para a sua academia e seus horários e, toda
+              segunda, olha suas cargas e decide o que sobe, o que troca e o que descansa. Você só treina.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <BotaoZap className="bg-anilha text-white hover:bg-anilha-escura">Chamar o Rafael no WhatsApp</BotaoZap>
+              <BotaoZap className="bg-anilha text-white hover:bg-anilha-escura">Quero minha avaliação gratuita</BotaoZap>
               <p className="text-sm text-cinza">
-                Primeira conversa sem custo.
+                15 minutos no WhatsApp, sem compromisso.
                 <br className="hidden sm:block" /> Resposta em até 1 dia útil.
               </p>
             </div>
@@ -160,33 +166,52 @@ export default function App() {
           <FichaHero />
         </section>
 
+        {/* Problema */}
+        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+          <h2 className="max-w-2xl font-display text-4xl leading-none font-bold sm:text-5xl">
+            O problema não é falta de esforço
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cinza">
+            Você vai à academia, faz a série inteira, e a carga é a mesma de três meses atrás. Isso quase nunca é
+            preguiça. É treino que não muda: mesma ficha, mesmas cargas, ninguém olhando os números. O corpo se adapta e
+            para.
+          </p>
+        </section>
+
         {/* Para quem é */}
         <section className="mx-auto max-w-6xl px-5">
           <div className="vidro rounded-3xl px-6 py-12 md:px-12 md:py-16">
-            <h2 className="max-w-2xl font-display text-4xl leading-none font-bold sm:text-5xl">
-              Pra quem treina, mas sente que parou no lugar
-            </h2>
+            <h2 className="max-w-2xl font-display text-4xl leading-none font-bold sm:text-5xl">É pra você se...</h2>
             <ul className="mt-10 grid gap-8 md:grid-cols-3">
               {[
-                'Você vai à academia 3 a 5 vezes por semana e a carga não sobe faz meses.',
-                'Você treina em casa ou na academia do prédio e precisa de um treino que use o equipamento que existe lá.',
-                'Você tem 50 minutos livres e quer chegar sabendo exatamente o que fazer.',
+                'Você treina 3 a 5 vezes por semana e a carga não sobe faz meses.',
+                'Você treina em casa, no prédio ou no hotel e precisa de um treino que use o que existe lá.',
+                'Você tem uns 50 minutos e quer chegar sabendo exatamente o que fazer.',
               ].map((t) => (
                 <li key={t} className="border-t-4 border-marca pt-4 text-lg leading-relaxed">
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-10 max-w-2xl text-cinza">
-              O foco aqui é treino. Plano alimentar fica com nutricionista, e o Rafael indica um se você precisar.
-            </p>
+            <h3 className="mt-14 font-display text-3xl leading-none font-bold">Não é pra você se...</h3>
+            <ul className="mt-6 grid gap-8 md:grid-cols-3">
+              {[
+                'Você procura dieta ou protocolo de emagrecimento rápido. Aqui o foco é treino; para dieta, o Rafael indica um nutricionista.',
+                'Você não vai mandar as cargas da semana. O método depende do check-in.',
+                'Você é atleta competitivo e precisa de periodização para campeonato.',
+              ].map((t) => (
+                <li key={t} className="border-t-4 border-white/20 pt-4 leading-relaxed text-cinza">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* Como funciona */}
         <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
           <h2 className="max-w-2xl font-display text-4xl leading-none font-bold sm:text-5xl">
-            Do primeiro "oi" ao treino na mão em 48 horas
+            O Check-in de Segunda: como seu treino evolui
           </h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {PASSOS.map((p, i) => (
@@ -206,6 +231,20 @@ export default function App() {
           </ol>
         </section>
 
+        {/* O treinador */}
+        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+          <div className="vidro rounded-3xl px-6 py-12 md:px-12 md:py-16">
+            <h2 className="max-w-2xl font-display text-4xl leading-none font-bold sm:text-5xl">
+              Alguém olhando seu treino toda semana
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cinza">
+              Aplicativo de treino não percebe que você travou no supino. O Rafael percebe. Ele lê seu check-in, responde
+              pelo WhatsApp e ajusta a ficha quando a rotina muda: viagem, semana corrida, dor no ombro. Você não precisa
+              saber periodização. Precisa só aparecer e anotar a carga.
+            </p>
+          </div>
+        </section>
+
         {/* Depoimentos */}
         <section>
           <div className="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
@@ -216,6 +255,7 @@ export default function App() {
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {DEPOIMENTOS.map((d) => (
                 <figure key={d.nome} className="vidro rounded-3xl p-6">
+                  <p className="mb-3 font-display text-2xl font-bold text-anilha-clara">{d.destaque}</p>
                   <blockquote className="text-lg leading-relaxed">“{d.texto}”</blockquote>
                   <figcaption className="mt-4 text-sm">
                     <span className="font-semibold">{d.nome}</span>
@@ -283,6 +323,12 @@ export default function App() {
               ))}
             </ul>
           </div>
+          <div className="mt-10 flex flex-col gap-2 rounded-3xl border border-marca/30 bg-marca/10 p-6 sm:flex-row sm:items-baseline sm:gap-5">
+            <p className="shrink-0 font-display text-3xl font-bold text-marca">7 dias pra testar</p>
+            <p className="leading-relaxed">
+              Recebeu a ficha, treinou e não curtiu? Manda uma mensagem e o Rafael devolve 100% do valor. Sem pergunta.
+            </p>
+          </div>
         </section>
 
         {/* FAQ */}
@@ -311,11 +357,12 @@ export default function App() {
         {/* CTA final */}
         <section className="mx-auto max-w-6xl px-5">
           <div className="rounded-3xl border border-anilha-clara/40 bg-gradient-to-br from-anilha-escura to-anilha-funda px-6 py-14 text-white shadow-2xl shadow-anilha/30 md:px-12 md:py-20">
-            <h2 className="font-display text-5xl leading-none font-bold sm:text-6xl">Conta sua rotina pro Rafael</h2>
+            <h2 className="font-display text-5xl leading-none font-bold sm:text-6xl">Daqui a 4 semanas, qual vai ser sua carga?</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-              Em 15 minutos de conversa você descobre se a consultoria serve pra você. Se não servir, ele te diz.
+              Em 15 minutos de conversa você descobre se a consultoria serve pra você. Se não servir, o Rafael te fala, e
+              você não paga nada.
             </p>
-            <BotaoZap className="mt-8 bg-white text-anilha-escura hover:bg-giz">Chamar o Rafael no WhatsApp</BotaoZap>
+            <BotaoZap className="mt-8 bg-white text-anilha-escura hover:bg-giz">Quero minha avaliação gratuita</BotaoZap>
           </div>
         </section>
       </main>
