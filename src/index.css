@@ -1,0 +1,52 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-noite: #030305;
+  --color-giz: #E8ECF4;
+  --color-cinza: #94A0B8;
+  --color-linha: rgb(255 255 255 / 0.1);
+  --color-anilha: #3B6CF6;
+  --color-anilha-clara: #6E94FF;
+  --color-anilha-escura: #2A55D4;
+  --color-anilha-funda: #0F2470;
+  --color-marca: #F5C518;
+  --color-zap: #1FA855;
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-noite text-giz font-sans antialiased; }
+
+/* Luzes de fundo: mesmo esquema do LogBook (gradientes radiais fixos), em azul e mais escuro */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 2%, rgb(37 99 235 / 0.20), transparent 42%),
+    radial-gradient(circle at 92% 18%, rgb(14 165 233 / 0.09), transparent 40%),
+    radial-gradient(circle at 70% 85%, rgb(37 99 235 / 0.08), transparent 45%);
+}
+
+/* Vidro estilo iOS (mesma receita do LogBook, um pouco mais escuro) */
+.vidro {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  border: 1px solid rgb(255 255 255 / 0.10);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.40), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:focus-visible { outline: 3px solid var(--color-marca); outline-offset: 3px; }
+
+@keyframes check-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.log-row { animation: check-in 0.45s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .log-row { animation: none; }
+}
+
+details summary::-webkit-details-marker { display: none; }
